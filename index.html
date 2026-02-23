@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hud">
+        <div class="title">Snake</div>
+        <div class="score">Score: <span id="score">0</span></div>
+        <div class="status" id="status">Press Space to Start</div>
+      </header>
+
+      <section class="board-wrap">
+        <canvas id="board" width="480" height="480" aria-label="Snake board"></canvas>
+      </section>
+
+      <section class="controls">
+        <div class="row">
+          <button class="btn" data-dir="up" aria-label="Up">↑</button>
+        </div>
+        <div class="row">
+          <button class="btn" data-dir="left" aria-label="Left">←</button>
+          <button class="btn" data-dir="down" aria-label="Down">↓</button>
+          <button class="btn" data-dir="right" aria-label="Right">→</button>
+        </div>
+        <div class="row">
+          <button class="btn secondary" id="restart">Restart</button>
+          <button class="btn secondary" id="pause">Pause</button>
+        </div>
+      </section>
+
+      <footer class="help">
+        Controls: Arrow Keys / WASD, Space to Start/Pause, R to Restart
+      </footer>
+    </main>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
