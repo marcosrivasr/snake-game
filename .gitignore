@@ -2,3 +2,8 @@ node_modules/
 coverage/
 .DS_Store
 *.log
+
+# TestSprite temporary files
+testsprite_tests/tmp/
+testsprite_tests/*.py
+testsprite_tests/testsprite-mcp-test-report.html

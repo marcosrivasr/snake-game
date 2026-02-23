@@ -1,0 +1,229 @@
+[
+  {
+    "id": "TC001",
+    "title": "Start game from idle state using Space key",
+    "description": "Verifies the game starts from the waiting state when Space is pressed and the status changes to Playing.",
+    "category": "Start Game",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Press Space to Start\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Press Space key"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Playing\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Score\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC002",
+    "title": "Start game from idle state using on-screen directional control",
+    "description": "Verifies clicking an on-screen directional button starts the game and enters Playing state.",
+    "category": "Start Game",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Press Space to Start\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Up\" directional button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Playing\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Score\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC003",
+    "title": "Space key does not start a new game after Game Over without restart",
+    "description": "Verifies that after a Game Over, pressing Space does not start the game and the UI instructs to use R to restart.",
+    "category": "Start Game",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Press Space key"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Playing\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Wait for text \"Game Over\" to appear"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Game Over\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Press Space key"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Game Over\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Press R to restart\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC004",
+    "title": "Directional controls do not start a new game after Game Over without restart",
+    "description": "Verifies that after a Game Over, clicking a directional button does not start gameplay and Game Over state remains.",
+    "category": "Start Game",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Press Space key"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Playing\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Wait for text \"Game Over\" to appear"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Game Over\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Left\" directional button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Game Over\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC005",
+    "title": "Pause button does not affect game before it starts",
+    "description": "Verifies clicking Pause while the game is not running does not change the initial status message.",
+    "category": "Pause and Resume",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Press Space to Start\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Pause\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Press Space to Start\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Pause\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Press Space to Start\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC006",
+    "title": "Restart via Restart button from initial state causes no visible change",
+    "description": "Verifies that clicking Restart when already at the initial state keeps the same initial status and score.",
+    "category": "Restart Game",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Press Space to Start\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Score: 0\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Restart\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Press Space to Start\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Score: 0\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC007",
+    "title": "Score is visible on initial load and starts at 0",
+    "description": "Verifies the score display is present in the header and shows 0 before the game starts.",
+    "category": "Score Display",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"score\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"0\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Score\" is visible"
+      }
+    ]
+  }
+]
