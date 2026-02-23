@@ -1,0 +1,113 @@
+version: "2"
+type: frontend
+tech_stack:
+  - JavaScript (ES6)
+  - Vanilla JavaScript
+  - HTML5 Canvas
+  - Jest
+routes:
+  - path: /
+    file: index.html
+    auth_required: false
+    description: Main game page with Snake game board
+features:
+  - name: Start Game
+    description: Start the Snake game by pressing Space key or interacting with controls
+    files:
+      - src/main.js
+      - src/game.js
+      - src/input.js
+    entry_route: /
+    user_interactions:
+      - Press Space key to start game
+      - Click directional buttons to start game
+      - See status change from "Press Space to Start" to "Playing"
+    api_calls: []
+    auth_required: false
+  - name: Snake Movement
+    description: Control snake movement using arrow keys, WASD keys, or on-screen buttons
+    files:
+      - src/input.js
+      - src/game.js
+      - src/main.js
+    entry_route: /
+    user_interactions:
+      - Press arrow keys (↑↓←→) to change direction
+      - Press WASD keys to change direction
+      - Click directional buttons (↑↓←→) to change direction
+      - Snake moves continuously in current direction
+      - Cannot reverse direction (e.g., can't go left when moving right)
+    api_calls: []
+    auth_required: false
+  - name: Food Collection
+    description: Snake grows and score increases when eating food
+    files:
+      - src/game.js
+      - src/renderer.js
+      - src/main.js
+    entry_route: /
+    user_interactions:
+      - Navigate snake to food position
+      - See snake grow by one segment when eating food
+      - See score increment by 1
+      - See new food spawn at random position
+    api_calls: []
+    auth_required: false
+  - name: Pause and Resume
+    description: Pause and resume game during play
+    files:
+      - src/input.js
+      - src/game.js
+      - src/main.js
+    entry_route: /
+    user_interactions:
+      - Press Space key to pause running game
+      - Press Space key again to resume
+      - Click Pause button to pause/resume
+      - See status change to "Paused" when paused
+    api_calls: []
+    auth_required: false
+  - name: Restart Game
+    description: Reset game to initial state at any time
+    files:
+      - src/input.js
+      - src/game.js
+      - src/main.js
+    entry_route: /
+    user_interactions:
+      - Press R key to restart game
+      - Click Restart button to restart game
+      - See snake reset to starting position
+      - See score reset to 0
+      - See status change to "Press Space to Start"
+    api_calls: []
+    auth_required: false
+  - name: Game Over Detection
+    description: Game ends when snake hits wall or itself
+    files:
+      - src/game.js
+      - src/renderer.js
+      - src/main.js
+    entry_route: /
+    user_interactions:
+      - Snake hits grid boundary (wall collision)
+      - Snake hits its own body (self collision)
+      - See status change to "Game Over"
+      - Game stops running
+      - Can restart to play again
+    api_calls: []
+    auth_required: false
+  - name: Score Display
+    description: Real-time score tracking displayed in header
+    files:
+      - src/input.js
+      - src/main.js
+      - index.html
+    entry_route: /
+    user_interactions:
+      - View current score in header
+      - Score increases by 1 for each food collected
+      - Score resets to 0 on game restart
+    api_calls: []
+    auth_required: false
+known_limitations: []
